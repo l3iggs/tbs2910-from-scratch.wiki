@@ -2,7 +2,7 @@ Welcome to the tbs2910-from-scratch wiki!
 
 This wiki will describe the steps required to get a TBS matrix (TBS2910) single board computer up and running from scratch with the latest u-boot, Linux kernel and Debian Sid.  
 Here the development machine is running Fedora and so some commands may have to be modified for your distro, such as swapping `yum` for `apt-get`.  
-Here is the product page for the target device: http://www.tbsdtv.com/launch/tbs-2910-matrix-arm-mini-pc.html
+[Here is the product page for the target device](http://www.tbsdtv.com/launch/tbs-2910-matrix-arm-mini-pc.html)
 
 1. **Get good at Linux**  
 If you're able to cross-compile the Linux kernel and have working and properly configured DHCP, TFTP and NFS servers then continue on, otherwise get that all working before moving onto the next step. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server.
