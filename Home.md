@@ -65,7 +65,8 @@ I used debootstrap but maybe cdebootstrap is better. Use one of these tools to g
     Now I have a usb-rs232 connection to the board's debug UART header.  
     The board will talk at 115200 baud.
   * Connect the board to your network via ethernet.
-  * Plug in the board's power cable. Some LEDs should illuminate, otherwise nothing should happen.
+  * Plug in the board's power cable.
+    * Some LEDs should illuminate, otherwise nothing should happen.
 1. **Flash the new u-boot**  
 You will now send your compiled u-boot.imx to the board's RAM and execute it from there using the imx_usb tool you compiled.
 
