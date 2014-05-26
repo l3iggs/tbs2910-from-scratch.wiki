@@ -89,4 +89,4 @@ These commands flash the boot partition of the eMMC with the u-boot.imx from you
  * Plug in the board's power cable.
 Catch the "Hit any key to stop autoboot" to drop into the u-boot shell again.
 1. **Complete the setup of the networked rootfs**  
-Now it's time to complete the "second stage" of the debian root file system setup so that your device becomes usable. Here is a minimal script [fsBootstrap.sh](wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh) to accomplish this task. Place it into your nfs root directory (at the top level of the new file system) and don't forget to `chmod +x` it.
+Now it's time to complete the "second stage" of the debian root file system setup so that your device becomes usable. Here is a minimal script [fsBootstrap.sh](https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh) to accomplish this task. Place it into your nfs root directory (at the top level of the new file system) and don't forget to `chmod +x` it.
