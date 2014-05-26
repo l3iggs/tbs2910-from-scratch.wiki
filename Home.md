@@ -5,7 +5,7 @@ Here the development machine is running Fedora and so some commands may have to 
 [Here is the product page for the target device](http://www.tbsdtv.com/launch/tbs-2910-matrix-arm-mini-pc.html)
 
 1. **Get good at Linux**  
-If you're able to cross-compile the Linux kernel and have working and properly configured DHCP, TFTP and NFS servers then continue on, otherwise get that all working before moving onto the next step. If you don't have these working before proceeding, then you're going to have a bad time. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server. I've built my cross-compiling toolkit using crosstool-ng
+If you're able to cross-compile the Linux kernel and have working and properly configured DHCP, TFTP and NFS servers then continue on, otherwise get that all working before moving onto the next step. If you don't have these working before proceeding, then you're going to have a bad time. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server. I've built my cross-compiling toolkit using crosstool-ng.
 1. **Get, build and install imx_usb_loader**  
 This is the tool that we'll initially use to send the new u-boot binary that we'll build later on to the device
 
@@ -52,7 +52,8 @@ make dtbs
 ```
 Copy arch/arm/boot/zImage and arch/arm/boot/dts/imx6q-sabresd.dtb to your TFTP server
 1. **Create the root file system**  
-I used debootstrap but maybe cdebootstrap is better. Use one of these tools to generate the armhf flavor of Debian Sid in a folder. I did this on using my build machine, so I used the --foreign switch which requires a second stage to be run natively on the target machine later to complete the rootfs setup. Copy/generate all the files&folders of the root file system into the root directory of your NFS server. I served up /var/nfsroot so that's what the default u-boot environment variables point to. Make sure it's served with write permissions. Also copy in [fsBootstrap.sh](https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh) to the root nfs server's directory. This script will be run later on the device to complete unpacking and setting up all the Debian packages and some administrative tasks like generating a password for the root user. Don't forget to `chmod +x fsBootstrap.sh`.   
+I used debootstrap but I suspect maybe cdebootstrap is better.  
+Use one of these tools to generate a root file system for the armhf flavor of Debian Sid in a folder. I did this my build machine, so I used the --foreign switch which requires a second stage to be run natively on the target machine later to complete the rootfs setup. Copy/generate all the files&folders of the root file system into the root directory of your NFS server. I served up /var/nfsroot so that's what the default u-boot environment variables point to. Make sure it's served with write permissions. Also copy in [fsBootstrap.sh](https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh) to the root nfs server's directory. This script will be run later on the device to complete unpacking and setting up all the Debian packages and some administrative tasks like generating a password for the root user. Don't forget to `chmod +x fsBootstrap.sh`.   
 1. **Setup the hardware**  
   * Unplug the board's power cable.
   * Move the burn/run switch to the burn position.
