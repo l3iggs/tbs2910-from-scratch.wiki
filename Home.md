@@ -1,4 +1,4 @@
-Welcome to the tbs2910-patches wiki!
+Welcome to the tbs2910-from-scratch wiki!
 
 This wiki will describe the steps required to get a TBS matrix (TBS2910) single board computer up and running from scratch with the latest u-boot, Linux kernel and Debian Sid.  
 Here the development machine is running Fedora and so some commands may have to be modified for your distro, such as swapping `yum` for `apt-get`.  
