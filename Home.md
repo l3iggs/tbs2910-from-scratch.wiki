@@ -52,7 +52,7 @@ make dtbs
 ```
 Copy arch/arm/boot/zImage and arch/arm/boot/dts/imx6q-sabresd.dtb to your TFTP server
 1. **Create the root file system**  
-I used debootstrap but maybe cdebootstrap is better. Use one of these tools to generate the armhf flavor of Debian Sid in a folder. I did this on using my build machine, so I used the --foreign switch which requires a second stage to be run natively on the target machine later to complete the rootfs setup (more on that later). Copy/generate all the files&folders of the root file system into the root directory of your NFS server. I served up /var/nfsroot so that's what the default u-boot environment variables point to. Make sure it's served with write permissions.   
+I used debootstrap but maybe cdebootstrap is better. Use one of these tools to generate the armhf flavor of Debian Sid in a folder. I did this on using my build machine, so I used the --foreign switch which requires a second stage to be run natively on the target machine later to complete the rootfs setup. Copy/generate all the files&folders of the root file system into the root directory of your NFS server. I served up /var/nfsroot so that's what the default u-boot environment variables point to. Make sure it's served with write permissions. Also copy in [fsBootstrap.sh](https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh) to the root nfs server's directory. This script will be run later on the device to complete unpacking and setting up all the Debian packages and some administrative tasks like generating a password for the root user. Don't forget to `chmod +x fsBootstrap.sh`.   
 1. **Setup the hardware**  
   * Unplug the board's power cable.
   * Move the burn/run switch to the burn position.
@@ -77,10 +77,7 @@ Immediately after issuing this command start mashing your keyboard to spam chara
 Now at the u-boot command prompt, `=>`, issue
 
   ```
-mw.l ${loadaddr} 0 0x1FFE
-dhcp ${loadaddr} u-boot.imx
-mmc dev 2 1
-mmc write ${loadaddr} 0x2 0x1FFE
+run update_uboot
 reset
 ```
 These commands flash the boot partition of the eMMC with the u-boot.imx from your TFTP server. It's important that your DHCP server and TFTP server are setup properly for this to work. I don't see any real danger of bricking the device here. The run/burn switch seems like a good way to always have access to recovery mode if you mess something up.
@@ -89,4 +86,13 @@ These commands flash the boot partition of the eMMC with the u-boot.imx from you
  * Plug in the board's power cable.
 Catch the "Hit any key to stop autoboot" to drop into the u-boot shell again.
 1. **Complete the setup of the networked rootfs**  
-Now it's time to complete the "second stage" of the debian root file system setup so that your device becomes usable. Here is a minimal script [fsBootstrap.sh](https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh) to accomplish this task. Place it into your nfs root directory (at the top level of the new file system) and don't forget to `chmod +x` it.
+Now it's time to complete the "second stage" of the debian root file system setup so that your device becomes usable. At the u-boot shell prompt `=>`
+
+  ```
+setenv try_mmc_boot false
+saveenv
+setenv opt_kernel_args init=/fsBootstrap.sh
+boot
+```
+The first and econd commands there will prevent the device from trying to boot from either the eMMC chip or a SD card going forward. The third command tells the kernel to execute the root file system setup script once after this boot.  
+The network based boot will run. The previously compiled zImage and imx6q-sabresd.dtb will be pulled from your TFTP server and the NFS server will be used for the root file system. This all obviously assumes that your DHCP server is properly set up to communicate these locations to u-boot. Once the kernel has booted The root fs setup script might take 5-10 minutes to complete. Several times it will require user input. Once it has completed the device will reboot and will run normally using the NFS served root file system.
