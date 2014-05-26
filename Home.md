@@ -84,7 +84,7 @@ These commands flash the boot partition of the eMMC with the u-boot.imx from you
  * Unplug the power cable from your device.
  * Move the burn/run switch to the run position.
  * Plug in the board's power cable.
-Catch the "Hit any key to stop autoboot" to drop into the u-boot shell again.
+ * Catch the "Hit any key to stop autoboot" to drop into the u-boot shell again.
 1. **Complete the setup of the networked rootfs**  
 Now it's time to complete the "second stage" of the debian root file system setup so that your device becomes usable. At the u-boot shell prompt `=>`
 
