@@ -7,7 +7,7 @@ Here the development machine is running Fedora and so some commands may have to 
 1. **Get good at Linux**  
 If you're able to cross-compile the Linux kernel and have working and properly configured DHCP, TFTP and NFS servers then continue on, otherwise get that all working before moving onto the next step. If you don't have these working before proceeding, then you're going to have a bad time. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server. I've built my cross-compiling toolkit using crosstool-ng
 1. **Get, build and install imx_usb_loader**  
-This is the tool that we'll use to bootstrap u-boot into the built in eMMC storage
+This is the tool that we'll initially use to send the new u-boot binary that we'll build later on to the device
 
   ```
 git clone https://github.com/boundarydevices/imx_usb_loader.git
