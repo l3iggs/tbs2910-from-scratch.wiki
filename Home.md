@@ -64,12 +64,12 @@ Use one of these tools to generate a root file system for the armhf flavor of De
     and  
     `$14.95 - BOB-00718 - Breakout Board for FT232RL USB to Serial` from www.sparkfun.com  
     Now I have a usb-rs232 connection to the board's debug UART header.  
-    The board will talk at 115200 baud.
+    The board speaks 115200-8-n-1.
   * Connect the board to your network via ethernet.
   * Plug in the board's power cable.
     * Some LEDs should illuminate, otherwise nothing should happen.
 1. **Flash the new u-boot**  
-You will now send your compiled u-boot.imx to the board's RAM and execute it from there using the imx_usb tool you compiled.
+You will now send your compiled u-boot.imx to the board's RAM and execute it from there using the imx_usb tool you compiled. But first, open a terminal for the UART debug console. I do this with `sudo screen /dev/ttyUSB0 115200` you might need to use a different tty depending on how you decided to connect to the debug UART header.
 
   ```
 cd u-boot
@@ -82,13 +82,13 @@ Now at the u-boot command prompt, `=>`, issue
 run update_uboot
 reset
 ```
-These commands flash the boot partition of the eMMC with the u-boot.imx from your TFTP server. It's important that your DHCP server and TFTP server are setup properly for this to work. I don't see any real danger of bricking the device here. The run/burn switch seems like a good way to always have access to recovery mode if you mess something up.
+This command flashes the boot partition of the eMMC with the u-boot.imx from your TFTP server. It's important that your DHCP server and TFTP server are setup properly for this to work. I don't see any real danger of bricking the device here. The run/burn switch seems like a good way to always have access to recovery mode if you mess something up. After `reset` nothing should happen.
  * Unplug the power cable from your device.
  * Move the burn/run switch to the run position.
  * Plug in the board's power cable.
  * Catch the "Hit any key to stop autoboot" to drop into the u-boot shell again.
 1. **Complete the setup of the networked rootfs**  
-Now it's time to complete the "second stage" of the debian root file system setup so that your device becomes usable. At the u-boot shell prompt `=>`
+Now it's time to actually boot into Linux to complete the "second stage" of the debian root file system setup so that your device becomes usable. At the u-boot shell prompt `=>`
 
   ```
 setenv try_mmc_boot false
@@ -96,5 +96,5 @@ saveenv
 setenv opt_kernel_args init=/fsBootstrap.sh
 boot
 ```
-The first and econd commands there will prevent the device from trying to boot from either the eMMC chip or a SD card going forward. The third command tells the kernel to execute the root file system setup script once after this boot.  
-The network based boot will run. The previously compiled zImage and imx6q-sabresd.dtb will be pulled from your TFTP server and the NFS server will be used for the root file system. This all obviously assumes that your DHCP server is properly set up to communicate these locations to u-boot. Once the kernel has booted The root fs setup script might take 5-10 minutes to complete. Several times it will require user input. Once it has completed the device will reboot and will run normally using the NFS served root file system.
+The first and second commands there will prevent the device from trying to boot from either the eMMC chip or a SD card because at least for now we'll be network booting. The third command tells the kernel to execute the root file system setup script as soon as it's done starting up. We didn't save it, so opt_kernel_args will return to its default value at next boot.  
+The network based boot will now run. The previously compiled zImage kernel image and imx6q-sabresd.dtb device tree binary file will be pulled from your TFTP server and loaded into memory. The kernel will use the NFS server for the root file system. This all obviously assumes that your DHCP server is properly set up to communicate these locations to u-boot/the kernel. Once the kernel has booted, the root fs setup script begins. It might take 5-10 minutes to complete. Several times it will require user input. Once it has completed the device will reboot and will run normally from the NFS served root file system.
