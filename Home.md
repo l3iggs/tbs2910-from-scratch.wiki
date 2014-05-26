@@ -17,7 +17,7 @@ make
 sudo make install
 ```
 1. **Get, patch and build u-boot**  
-This is the "BIOS" for the device. This procedure has been tested with the latest version of u-boot as of this writing, commit 9665fa8f9e1488209d5e01d0792c243e0a220c5a
+This is the "BIOS" for the device. u-boot's job is to somehow get the linux kernel running. This procedure has been tested with the latest version of u-boot as of this writing, commit 9665fa8f9e1488209d5e01d0792c243e0a220c5a
 
   ```
 git clone git://git.denx.de/u-boot.git
