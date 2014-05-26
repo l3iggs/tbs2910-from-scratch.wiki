@@ -22,7 +22,7 @@ This is the "BIOS" for the device. This procedure has been tested with the lates
   ```
 git clone git://git.denx.de/u-boot.git
 cd u-boot
-wget https://raw.githubusercontent.com/l3iggs/tbs2910-patches/master/u-boot.patch
+wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/u-boot.patch
 patch -p1 < u-boot.patch
 make distclean
 make tbs2910_config
@@ -36,7 +36,19 @@ Copy it to your TFTP server root (which in my case serves /var/tftproot so that'
 1. **Get, patch and build the kernel**  
 
   ```
-some commands here
+git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
+cd linux-stable
+wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernel.patch
+wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernelConfig.patch
+patch -p1 < kernel.patch
+patch -p1 < kernelConfig.patch
+export ARCH=arm
+export CROSS_COMPILE=$YOUR_CROSSCOMPILER_PREFIX
+export PATH="$YOUR_CROSS_COMPILER_PATH:${PATH}"
+make distclean
+make imx_v6_v7_defconfig
+make zImage
+make dtbs
 ```
 Copy arch/arm/boot/zImage and arch/arm/boot/dts/imx6q-sabresd.dtb to your TFTP server
 1. **Create the root file system**  
@@ -45,8 +57,13 @@ I used debootstrap but maybe cdebootstrap is better. Use one of these tools to g
   * Unplug the board's power cable.
   * Move the burn/run switch to the burn position.
   * Use a USB-mini cable to plug in the port marked OTG into your computer.
-  * Somehow get the debug console (marked UART) connected to your computer.
-    * I bought `$1.50 - PRT-09916 - JST Jumper 4 Wire Assembly` and `$14.95 - BOB-00718 - Breakout Board for FT232RL USB to Serial` from www.sparkfun.com Now I have a usb-rs232 connection to the board's debug UART header. The board will talk at 115200 baud.
+  * Somehow get the debug console (marked UART) connected to your computer.  
+    I bought  
+    `$1.50 - PRT-09916 - JST Jumper 4 Wire Assembly`  
+    and  
+    `$14.95 - BOB-00718 - Breakout Board for FT232RL USB to Serial` from www.sparkfun.com  
+    Now I have a usb-rs232 connection to the board's debug UART header.  
+    The board will talk at 115200 baud.
   * Connect the board to your network via ethernet.
   * Plug in the board's power cable. Some LEDs should illuminate, otherwise nothing should happen.
 1. **Flash the new u-boot**  
@@ -72,4 +89,4 @@ These commands flash the boot partition of the eMMC with the u-boot.imx from you
  * Plug in the board's power cable.
 Catch the "Hit any key to stop autoboot" to drop into the u-boot shell again.
 1. **Complete the setup of the networked rootfs**  
-Now it's time to complete the "second stage" of the debian root file system setup so that your device becomes usable. Here is a minimal script [fsBootstrap.sh]() to accomplish this task. Place it into your nfs root directory (at the top level of the new file system) and don't forget to `chmod +x` it.
+Now it's time to complete the "second stage" of the debian root file system setup so that your device becomes usable. Here is a minimal script [fsBootstrap.sh](wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh) to accomplish this task. Place it into your nfs root directory (at the top level of the new file system) and don't forget to `chmod +x` it.
