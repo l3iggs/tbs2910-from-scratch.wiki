@@ -5,7 +5,7 @@ Here the development machine is running Fedora and so some commands may have to 
 [Here is the product page for the target device](http://www.tbsdtv.com/launch/tbs-2910-matrix-arm-mini-pc.html)
 
 1. **Get good at Linux**  
-If you're able to cross-compile the Linux kernel and have working and properly configured DHCP, TFTP and NFS servers then continue on, otherwise get that all working before moving onto the next step. If you don't have these working before proceeding, then you're going to have a bad time. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server. I've built my cross-compiling toolkit using crosstool-ng.
+If you're able to cross-compile the Linux kernel and have working and properly configured DHCP, TFTP and NFS servers then continue on, otherwise get that all working before moving onto the next step. If you don't have these working before proceeding, then you're going to have a bad time. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server. I've built my cross-compiling toolkit using crosstool-ng. Replace $YOUR_CROSS-COMPILER_PATH and $YOUR_CROSS-COMPILER_PREFIX in the commands below with your strings that match your cross-compiler setup.
 1. **Get, build and install imx_usb_loader**  
 This is the tool that we'll initially use to send the new u-boot binary that we'll build later on to the device
 
@@ -23,6 +23,7 @@ This is the "BIOS" for the device. u-boot's job is to somehow get the linux kern
 git clone git://git.denx.de/u-boot.git
 cd u-boot
 wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/u-boot.patch
+git reset --hard
 patch -p1 < u-boot.patch
 make distclean
 make tbs2910_config
@@ -36,10 +37,11 @@ Copy it to your TFTP server root (which in my case serves /var/tftproot so that'
 1. **Get, patch and build the kernel**  
 
   ```
-git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
+git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
 cd linux-stable
 wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernel.patch
 wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernelConfig.patch
+git reset --hard
 patch -p1 < kernel.patch
 patch -p1 < kernelConfig.patch
 export ARCH=arm
