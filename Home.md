@@ -17,7 +17,7 @@ make
 sudo make install
 ```
 1. **Get, patch and build u-boot**  
-This is the "BIOS" for the device. u-boot's job is to somehow get the linux kernel running.
+This is the "BIOS" for the device. u-boot's job is to somehow get the Linux kernel running.
 
   ```
 git clone git://git.denx.de/u-boot.git
