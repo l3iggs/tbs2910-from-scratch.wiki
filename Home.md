@@ -6,7 +6,7 @@ Here the development machine is running Fedora and so some commands may have to 
 
 1. **Get good at Linux**  
 If you're able to cross-compile the Linux kernel continue on, otherwise get that working before moving onto the next step. I've built my cross-compiling toolkit using crosstool-ng. Replace `$YOUR_CROSS-COMPILER_PATH` and `$YOUR_CROSS-COMPILER_PREFIX` in the commands below with your strings that match your cross-compiler setup.
-1. **Setup your servers**
+1. **Setup your servers**  
 Make sure you have working and properly configured DHCP, TFTP and NFS servers. Your DHCP server needs to be setup properly to provide all the info needed to populate the environment variables shown at the bottom of the page [here](http://www.denx.de/wiki/view/DULG/UBootEnvVariables). Things will go very wrong, very fast if your DHCP server is not properly configured. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server.
 1. **Get, build and install imx_usb_loader**  
 This is the tool that we'll initially use to send the new u-boot binary that we'll build later on to the device
