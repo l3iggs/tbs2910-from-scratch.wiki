@@ -41,18 +41,17 @@ Copy it to your TFTP server root (which in my case serves /var/tftproot so that'
 1. **Get, patch and build the kernel**  
 
   ```
-git clone git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git
-cd linux-stable
+git git://git.kernel.org/pub/scm/linux/kernel/git/cjb/mmc.git
+cd mmc
+git checkout mmc-next
 wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernel.patch
-wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernelConfig.patch
+wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/.config
 git reset --hard
 patch -p1 < kernel.patch
-patch -p1 < kernelConfig.patch
 export ARCH=arm
 export CROSS_COMPILE=$YOUR_CROSSCOMPILER_PREFIX
 export PATH="$YOUR_CROSS_COMPILER_PATH:${PATH}"
 make distclean
-make imx_v6_v7_defconfig
 make zImage
 make dtbs
 ```
