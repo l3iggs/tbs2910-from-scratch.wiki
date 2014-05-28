@@ -9,10 +9,16 @@ GPIO Pin | Direction | Function
 
 I want the pointless blue LED off and the fan to be running. So I put the following code into `/etc/rc.local`
 ```bash
-echo 2 > /sys/class/gpio/export
-echo 92 > /sys/class/gpio/export
-echo "out" > /sys/class/gpio/gpio2/direction
-echo "out" > /sys/class/gpio/gpio92/direction
-echo 0 > /sys/class/gpio/gpio2/value
-echo 1 > /sys/class/gpio/gpio92/value
+#fan on
+PIN=92
+echo $PIN > /sys/class/gpio/export
+echo "out" > /sys/class/gpio/gpio$PIN/direction
+echo 1 > /sys/class/gpio/gpio%PIN/value
+
+#light off
+PIN=2
+echo $PIN > /sys/class/gpio/export
+echo "out" > /sys/class/gpio/gpio$PIN/direction
+echo 0 > /sys/class/gpio/gpio$PIN/value
+
 ```
