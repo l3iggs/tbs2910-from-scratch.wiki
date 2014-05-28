@@ -1,5 +1,5 @@
 **DANGER AHEAD**  
-You should assume that you will, or I have made a mistake here and that running these commands will erase all data on all hardware attached to the board.   
+You should assume that you will, or I have made some terrible mistake here and that running these commands will erase all data on all hardware attached to the board (ok, probably data on the network is fine).   
 ```bash
 sudo apt-get install parted f2fs-tools
 DEVICENUMBER=0
