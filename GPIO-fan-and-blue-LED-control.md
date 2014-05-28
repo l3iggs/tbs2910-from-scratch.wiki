@@ -12,14 +12,14 @@ I want the pointless blue LED off and the fan to be running. So I put the follow
 #fan on
 PIN=92
 echo $PIN > /sys/class/gpio/export
-echo "out" > /sys/class/gpio/gpio$PIN/direction
-echo 1 > /sys/class/gpio/gpio$PIN/value
+echo "out" > /sys/class/gpio/gpio${PIN}/direction
+echo 1 > /sys/class/gpio/gpio${PIN}/value
 
 #light off
 PIN=2
 echo $PIN > /sys/class/gpio/export
-echo "out" > /sys/class/gpio/gpio$PIN/direction
-echo 0 > /sys/class/gpio/gpio$PIN/value
+echo "out" > /sys/class/gpio/gpio${PIN}/direction
+echo 0 > /sys/class/gpio/gpio${PIN}/value
 
 #depending on the kernel, the following might be needed instead of the above to turn off the blue LED:
 #echo 0 >  /sys/class/leds/red/brightness
