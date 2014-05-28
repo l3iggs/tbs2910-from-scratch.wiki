@@ -41,9 +41,9 @@ Copy it to your TFTP server root (which in my case serves /var/tftproot so that'
 1. **Get, patch and build the kernel**  
 
   ```
-git git://git.kernel.org/pub/scm/linux/kernel/git/cjb/mmc.git
-cd mmc
-git checkout mmc-next
+git clone git://git.kernel.org/pub/scm/linux/kernel/git/shawnguo/linux.git
+cd linux
+git checkout for-next
 wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernel.patch
 wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/.config
 git reset --hard
