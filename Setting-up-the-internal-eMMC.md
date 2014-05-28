@@ -1,4 +1,4 @@
-**DANGER AHEAD **  
+**DANGER AHEAD**  
 You should assume that you will or I have made a mistake here and that running these commands will erase all data on all hardware attached to the board.   
 ```bash
 sudo apt-get install parted f2fs-tools
