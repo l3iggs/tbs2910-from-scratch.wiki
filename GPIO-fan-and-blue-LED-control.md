@@ -21,6 +21,6 @@ echo $PIN > /sys/class/gpio/export
 echo "out" > /sys/class/gpio/gpio$PIN/direction
 echo 0 > /sys/class/gpio/gpio$PIN/value
 
-#depending on the kernel, the following might be needed to turn off the blue LED:
-echo 0 >  /sys/class/leds/red/brightness
+#depending on the kernel, the following might be needed instead of the above to turn off the blue LED:
+#echo 0 >  /sys/class/leds/red/brightness
 ```
