@@ -8,7 +8,7 @@ sudo parted /dev/mmcblk$DEVICENUMBER mkpart ext4 1 201
 sudo parted /dev/mmcblk$DEVICENUMBER mkpart ext2 201 15.8GB
 sudo parted /dev/mmcblk$DEVICENUMBER name 1 ext4boot
 sudo parted /dev/mmcblk$DEVICENUMBER name 2 f2fsroot
-sudo mkfs.ext4 -L ext4boot /dev/mmcblk$DEVICENUMBERp1
-sudo mkfs.f2fs -l f2fsroot /dev/mmcblk$DEVICENUMBERp2
+sudo mkfs.ext4 -L ext4boot /dev/mmcblk${DEVICENUMBER}p1
+sudo mkfs.f2fs -l f2fsroot /dev/mmcblk${DEVICENUMBER}p2
 ```
 Where DEVICENUMBER is either 1 or 0. 1 if you're booting off the external SD card, (probably) 0 otherwise.
