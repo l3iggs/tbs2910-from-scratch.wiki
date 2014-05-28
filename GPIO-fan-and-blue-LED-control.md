@@ -13,7 +13,7 @@ I want the pointless blue LED off and the fan to be running. So I put the follow
 PIN=92
 echo $PIN > /sys/class/gpio/export
 echo "out" > /sys/class/gpio/gpio$PIN/direction
-echo 1 > /sys/class/gpio/gpio%PIN/value
+echo 1 > /sys/class/gpio/gpio$PIN/value
 
 #light off
 PIN=2
