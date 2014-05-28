@@ -1,6 +1,6 @@
 The board's schematic shows the following useful GPIO Pin number assignments
 
-Pin Number | Direction | Function
+GPIO Pin | Direction | Function
 --- | --- | ---
 2 | output | Blue LED
 4 | input | Volume up button
