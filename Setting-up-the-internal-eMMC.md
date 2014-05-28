@@ -1,8 +1,8 @@
 **DANGER AHEAD **  
 You should assume that you will or I have made a mistake here and that running these commands will erase all data on all hardware attached to the board.   
 ```bash
-DEVICENUMBER=0
 sudo apt-get install parted f2fs-tools
+DEVICENUMBER=0
 sudo parted /dev/mmcblk$DEVICENUMBER mktable gpt
 sudo parted /dev/mmcblk$DEVICENUMBER mkpart ext4 1 201
 sudo parted /dev/mmcblk$DEVICENUMBER mkpart ext2 201 15.8GB
