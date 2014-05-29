@@ -1,5 +1,7 @@
 **DANGER AHEAD**  
-You should assume that you will, or I have made some terrible mistake here and that running these commands will erase all data on all hardware attached to the board (ok, probably data on the network is fine).   
+You should assume that you will, or I have made some terrible mistake here and that running these commands will erase all data on all hardware attached to the board (ok, probably data on the network is fine).  
+
+DEVICENUMBER is either 1 or 0. (probably) 1 if you're booting off the external SD card, (probably) 0 otherwise. Somehow make sure you know you've got the correct device before issuing these commands.
 ```bash
 sudo apt-get install parted f2fs-tools
 DEVICENUMBER=1
@@ -11,4 +13,3 @@ sudo parted /dev/mmcblk$DEVICENUMBER name 2 f2fsroot
 sudo mkfs.ext4 -L ext4boot /dev/mmcblk${DEVICENUMBER}p1
 sudo mkfs.f2fs -l f2fsroot /dev/mmcblk${DEVICENUMBER}p2
 ```
-Where DEVICENUMBER is either 1 or 0. 1 if you're booting off the external SD card, (probably) 0 otherwise.
