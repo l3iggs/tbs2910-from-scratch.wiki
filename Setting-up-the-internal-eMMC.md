@@ -14,4 +14,4 @@ sudo mkfs.ext4 -L ext4boot /dev/mmcblk${DEVICENUMBER}p1
 sudo mkfs.f2fs -l f2fsroot /dev/mmcblk${DEVICENUMBER}p2
 ```
 
-Note, I had to compile the latest f2fs-tools from http://git.kernel.org/cgit/linux/kernel/git/jaegeuk/f2fs-tools.git in order to get the last command to complete, your mileage may vary.
+Note, I had to compile the latest f2fs-tools from http://git.kernel.org/cgit/linux/kernel/git/jaegeuk/f2fs-tools.git in order format the f2fs partition without errors, your mileage may vary.
