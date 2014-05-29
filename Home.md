@@ -24,8 +24,8 @@ sudo make install
 This is the "BIOS" for the device. u-boot's job is to somehow get the Linux kernel running.
 
   ```
-git clone git://git.denx.de/u-boot.git
-cd u-boot
+git clone git://git.denx.de/u-boot-imx.git
+cd u-boot-imx
 wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/u-boot.patch
 git reset --hard
 patch -p1 < u-boot.patch
