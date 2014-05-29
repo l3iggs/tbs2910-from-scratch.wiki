@@ -26,7 +26,7 @@ This is the "BIOS" for the device. u-boot's job is to somehow get the Linux kern
   ```
 git clone git://git.denx.de/u-boot-imx.git
 cd u-boot-imx
-wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/u-boot.patch
+wget -N https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/u-boot.patch
 git reset --hard
 patch -p1 < u-boot.patch
 make distclean
@@ -44,8 +44,8 @@ Copy it to your TFTP server root (which in my case serves /var/tftproot so that'
 git clone git://git.kernel.org/pub/scm/linux/kernel/git/shawnguo/linux.git
 cd linux
 git checkout for-next
-wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernel.patch
-wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/matrix.cfg
+wget -N https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/kernel.patch
+wget -N https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/matrix.cfg
 git reset --hard
 patch -p1 < kernel.patch
 export ARCH=arm
