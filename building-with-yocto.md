@@ -17,7 +17,7 @@ For a Debian build machine:
 ```bash
 sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath libsdl1.2-dev xterm
 ```
-for a Fedora build machine:
+For a Fedora build machine:
 ```bash
 sudo yum install gawk make wget tar bzip2 gzip python unzip perl patch diffutils diffstat git cpp gcc gcc-c++ glibc-devel texinfo chrpath ccache perl-Data-Dumper perl-Text-ParseWords perl-Thread-Queue SDL-devel xterm
 ```
@@ -28,4 +28,13 @@ sudo zypper install python gcc gcc-c++ git chrpath make wget python-xml diffstat
 For a CentOS build machine:
 ```bash
 sudo yum install gawk make wget tar bzip2 gzip python unzip perl patch diffutils diffstat git cpp gcc gcc-c++ glibc-devel texinfo chrpath SDL-devel xterm
+```
+### Build
+```bash
+mkdir yocto
+cd yocto
+repo init -u git://git.freescale.com/imx/fsl-arm-yocto-bsp.git -b imx-3.10.31-1.1.0_alpha
+repo sync
+MACHINE=imx6qsabresd source fsl-setup-release.sh -b build-dfb -e dfb
+bitbake fsl-image-gui
 ```
