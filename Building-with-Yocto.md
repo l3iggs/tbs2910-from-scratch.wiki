@@ -1,0 +1,40 @@
+### Install repo
+1. Make sure you have a bin/ directory in your home directory and that it is included in your path:
+
+  ```bash
+mkdir ~/bin
+PATH=~/bin:$PATH
+```
+1. Download the Repo tool and ensure that it is executable:
+
+  ```bash
+curl https://storage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+chmod a+x ~/bin/repo
+```
+
+### Install prerequisites
+For a Debian build machine:
+```bash
+sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath libsdl1.2-dev xterm
+```
+For a Fedora build machine:
+```bash
+sudo yum install gawk make wget tar bzip2 gzip python unzip perl patch diffutils diffstat git cpp gcc gcc-c++ glibc-devel texinfo chrpath ccache perl-Data-Dumper perl-Text-ParseWords perl-Thread-Queue SDL-devel xterm
+```
+For an OpenSUSE build machine:
+```bash
+sudo zypper install python gcc gcc-c++ git chrpath make wget python-xml diffstat texinfo python-curses patch libSDL-devel xterm
+```
+For a CentOS build machine:
+```bash
+sudo yum install gawk make wget tar bzip2 gzip python unzip perl patch diffutils diffstat git cpp gcc gcc-c++ glibc-devel texinfo chrpath SDL-devel xterm
+```
+### Build
+```bash
+mkdir yocto
+cd yocto
+repo init -u git://git.freescale.com/imx/fsl-arm-yocto-bsp.git -b imx-3.10.31-1.1.0_alpha
+repo sync
+MACHINE=imx6qsabresd source fsl-setup-release.sh -b build-dfb -e dfb
+bitbake fsl-image-gui
+```
