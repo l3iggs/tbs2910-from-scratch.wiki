@@ -17,6 +17,6 @@ This is patched so that the board recognizes all 2GiB of RAM, has working networ
 1. [**Get, patch and build the kernel**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Get,-patch-and-build-the-kernel)  
 Copy arch/arm/boot/zImage and arch/arm/boot/dts/imx6q-sabresd.dtb to your TFTP server
 1. [**Upgrade u-boot**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Flashing-u-boot-onto-the-tbs2910)  
-1. [**Create the root file system image**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Generate-a-root-file-system-(image))
+1. [**Create the root file system image**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Generate-a-root-file-system-(image))  
 This step can be skipped if you'd like to use a [pre-built image I've made](https://github.com/l3iggs/tbs2910-from-scratch/releases/tag/v0.3).
 1. **Boot**  
