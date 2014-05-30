@@ -1,13 +1,13 @@
-### Build the u-boot flash tool
-This is the tool that we'll initially use to send the new u-boot binary that we'll build later on to the device
+### Build the u-boot loader tool
+This tool sends a u-boot.imx file to the tbs2910 and executes it (it does not flash, just loads the binary to some place in ram and executes it)
 
   ```
 git clone https://github.com/boundarydevices/imx_usb_loader.git
-sudo yum install libusb-devel
 cd imx_usb_loader
 make
 sudo make install
 ```
+If you have trouble compiling this, make sure you have libusb-devel installed
 ### Prepare the hardware
 * Unplug the board's power cable.
 * Move the burn/run switch to the burn position.
