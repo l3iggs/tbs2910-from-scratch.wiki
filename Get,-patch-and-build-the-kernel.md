@@ -1,4 +1,4 @@
-  ```
+```bash
 git clone git://git.freescale.com/imx/linux-2.6-imx.git
 cd linux-2.6-imx
 git checkout rel_imx_3.10.31_1.1.0_alpha
