@@ -34,10 +34,11 @@ Now at the u-boot command prompt, `=>`, int the tbs2910 debug terminal issue
 run update_uboot
 reset
 ```
-This command flashes the boot partition of the eMMC with the u-boot.imx from your TFTP server. It's important that your DHCP server and TFTP server are setup properly for this to work. I don't see any real danger of bricking the device here. The run/burn switch seems like a good way to always have access to recovery mode if you mess something up. After `reset` nothing should happen.
+This command flashes the boot partition (1) of the onboard eMMC chip with the u-boot.imx from your TFTP server. It's important that your DHCP server and TFTP server are setup properly for this to work. I don't see any real danger of bricking the device here. The run/burn switch seems like a good way to always have access to recovery mode if you mess something up. After `reset` nothing should happen.
 
 ### Switch back to run mode
 * Unplug the power cable from your device.
 * Move the burn/run switch to the run position.
 * Plug in the board's power cable.
+  Upon booting in "run" mode, the tbs2910 is hardwired (literally) to load u-boot.imx starting at byte 1024 of partition 1 of the integrated eMMC chip.
 * You can catch the "Hit any key to stop autoboot" to drop into the u-boot shell again.
