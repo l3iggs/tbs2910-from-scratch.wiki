@@ -9,7 +9,7 @@ If you're able to cross-compile the Linux kernel continue on, otherwise get that
 1. **Setup your servers**  
 Make sure you have working and properly configured DHCP, TFTP and NFS servers. Your DHCP server needs to be setup properly to provide all the info needed to populate the environment variables shown at the bottom of the page [here](http://www.denx.de/wiki/view/DULG/UBootEnvVariables). Things will go very wrong, very fast if your DHCP server is not properly configured. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server.  
 There is currently a bug in u-boot:  
-Your DHCP server must not provide a bootfile name (DHCP option #67) to your board or else it becomes impossible for u-boot to download any other file.
+Your DHCP server must not provide a bootfile name (DHCP option #67) to your board or else it becomes impossible for u-boot to download any other file. This is a bug in u-boot.
 1. [**Get, patch and build u-boot**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Get,-patch-and-build-u-boot)  
 This is the "BIOS" for the device. u-boot's job is to somehow get the Linux kernel running.
 Now you'll have ./u-boot.imx  
