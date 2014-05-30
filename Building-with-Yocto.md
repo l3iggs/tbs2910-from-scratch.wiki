@@ -1,4 +1,4 @@
-[Yocto](https://www.yoctoproject.org/) "[is] not an embedded Linux distribution – it creates a custom one for you"
+[Yocto](https://www.yoctoproject.org/) "[is] not an embedded Linux distribution – it creates a custom one for you"  
 The instructions on this page are largely equivalent to steps 1, 3, 4 and 6 shown [here.](https://github.com/l3iggs/tbs2910-from-scratch/wiki) However, this build targets a freescale dev board called sabresd that is very similar to the tbs2910. The kernel and u-boot sources used here are based on older versions of those projects. I've found that the small differences in hardware between the intended target and the tbs2910 gives rise to several annoying bugs in the binaries generated here, but may things work better.
 ### Install repo
 1. Make sure you have a bin/ directory in your home directory and that it is included in your path:
