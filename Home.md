@@ -13,8 +13,7 @@ Your DHCP server must not provide a bootfile name (DHCP option #67) to your boar
 1. [**Get, patch and build u-boot**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Get,-patch-and-build-u-boot)  
 This is the "BIOS" for the device. u-boot's job here to somehow get the Linux kernel running.
 After this step you'll have a u-boot.imx file.
-This is patched so that the board recognizes all 2GiB of RAM, has working networking in u-boot and has properly functioning environment variables/boot scripts.
-Copy it to your TFTP server root.
+This is patched so that the board recognizes all 2GiB of RAM, has working networking in u-boot and has properly functioning environment variables/boot scripts. Copy u-boot.imx to your TFTP server root, which is where we'll eventually load it from before flashing.
 1. [**Get, patch and build the kernel**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Get,-patch-and-build-the-kernel)  
 Copy arch/arm/boot/zImage and arch/arm/boot/dts/imx6q-sabresd.dtb to your TFTP server
 1. **Create the root file system**  
