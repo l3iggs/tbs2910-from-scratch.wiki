@@ -20,21 +20,8 @@ cd imx_usb_loader
 make
 sudo make install
 ```
-1. **Get, patch and build u-boot**  
+1. [**Get, patch and build u-boot**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Get,-patch-and-build-u-boot)  
 This is the "BIOS" for the device. u-boot's job is to somehow get the Linux kernel running.
-
-  ```
-git clone git://git.denx.de/u-boot-imx.git
-cd u-boot-imx
-wget -N https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/u-boot.patch
-git reset --hard
-patch -p1 < u-boot.patch
-make distclean
-make tbs2910_config
-export CROSS_COMPILE=$YOUR_CROSS-COMPILER_PREFIX
-export PATH="$YOUR_CROSS-COMPILER_PATH:${PATH}"
-make
-```
 Now you'll have ./u-boot.imx  
 This is patched so that the board recognizes all 2GiB of RAM, has working networking in u-boot and has properly functioning environment variables/boot scripts.
 Copy it to your TFTP server root (which in my case serves /var/tftproot so that's what the default u-boot environment variables point to).  
