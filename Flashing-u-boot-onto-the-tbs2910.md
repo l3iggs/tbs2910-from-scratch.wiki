@@ -1,5 +1,6 @@
+You'll need a u-boot.imx file to begin. You can compile this u-boot file yourself as explained [elsewhere in this wiki](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Get,-patch-and-build-u-boot) or you can download a precompiled u-boot.imx image that I've [released](https://github.com/l3iggs/tbs2910-from-scratch/releases).
 ### Build the u-boot loader tool
-This tool sends a u-boot.imx file to the tbs2910 and executes it (it does not flash, just loads the binary to some place in ram and executes it)
+This tool sends a u-boot.imx file to the tbs2910 and executes it (it does not flash, just loads the binary to some place in ram and executes it).
 
   ```
 git clone https://github.com/boundarydevices/imx_usb_loader.git
