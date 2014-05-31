@@ -1,7 +1,7 @@
 ```bash
 git clone git://git.kernel.org/pub/scm/linux/kernel/git/shawnguo/linux.git
 cd linux
-git checkout imx/fixes
+git checkout for-next
 wget -N https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/linux.patch
 wget -N https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/matrix.cfg
 git reset --hard
