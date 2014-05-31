@@ -1,6 +1,6 @@
 Welcome to the tbs2910-from-scratch wiki!
 
-This wiki describes the steps required to get a TBS matrix (TBS2910) single board computer up and running from scratch with the latest u-boot, Linux kernel and Debian Sid. These steps should be done on a computer running linux.  
+This wiki describes the steps required to get a TBS matrix (TBS2910) single board computer up and running from scratch with the latest u-boot, Linux kernel and Debian Sid. These steps should be done on a computer running Linux.  
 [Here is the product page for the target device](http://www.tbsdtv.com/launch/tbs-2910-matrix-arm-mini-pc.html)
 
 1. **Set up your cross compiler (optional)**  
