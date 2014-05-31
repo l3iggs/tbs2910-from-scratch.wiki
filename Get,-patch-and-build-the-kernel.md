@@ -15,3 +15,4 @@ scripts/kconfig/merge_config.sh -r .config matrix.cfg
 make zImage
 make dtbs
 ```
+We're interested in `arch/arm/boot/zImage` and `arch/arm/boot/dtbs/imx6q-sabresd.dtb`
