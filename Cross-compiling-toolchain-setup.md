@@ -1,0 +1,19 @@
+These steps will produce a toolchain on your build machine that can compile executables that will run on your tbs2910
+
+1. [Install repo](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-Yocto#install-repo)  
+1. [Install prerequisites](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-  Yocto#install-prerequisites)  
+1. [Prepare the Yocto system](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-Yocto#set-up-the-system)  
+1. Build and install the toolchain  
+
+  ```bash
+bitbake meta-toolchain
+```
+  After some time, a toolchain installer scrip will appear in `yocto/build-dfb/tmp/deploy/sdk`. Mine was named `poky-eglibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.6.sh`. Yours should be something similar. Run it:
+  ```bash
+sh yocto/build-dfb/tmp/deploy/sdk/poky-eglibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.6.sh
+```
+  The toolchain will be installed in some place like `/opt/poky/1.6/` Whenever you need to cross-compile, run the following command (or similar) to setup the cross building environment:
+  ```bash
+source /opt/poky/1.6/environment-setup-cortexa9hf-vfp-neon-poky-linux-gnueabi
+```
+  This command should be substituted for `${SETUP_CROSS_TOOLCHAIN}` in this wiki.
