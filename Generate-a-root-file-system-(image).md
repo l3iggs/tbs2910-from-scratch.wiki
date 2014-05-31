@@ -25,7 +25,7 @@ Here I've created a 7900MB image for use in an 8GB SD card.
 First copy zImage and imx6q-sabresd.dtb (and u-boot.imx if you have it) into ~/matrixBootTarget  
 Next install debootstrap and then use it to install Debian Sid into the image:
 ```bash
-sudo debootstrap --components=main,contrib,non-free --arch=armhf --verbose --foreign --no-check-gpg --exclude=kmod --include=debian-archive-keyring,parted,f2fs-tools,cpufrequtils,wpasupplicant,firmware-realtek sid ~/matrixRootTarget http://http.debian.net/debian
+sudo debootstrap --components=main,contrib,non-free --arch=armhf --verbose --foreign --no-check-gpg --exclude=kmod --include=parted,f2fs-tools,cpufrequtils,wpasupplicant,firmware-realtek,locales sid ~/matrixRootTarget http://http.debian.net/debian
 ``` 
 
 ### Setup the second stage script
