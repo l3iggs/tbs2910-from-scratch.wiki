@@ -1,6 +1,12 @@
-The design that the tbs2910 was borrowed from had a dipswitch which could be used to select where the CPU would look to load u-boot from ([TE Connectivity part 1-1571983-1](http://octopart.com/partsearch#!?q=1-1571983-1)). Unfortunately, in the tbs2910 this switch was not included (for a cost savings of ~$2/board). That makes it a little more difficult  for the user to select a boot source, but it's really not that bad. Follow these instructions to boot...
+The design that the tbs2910 was borrowed from had a dipswitch which could be used to select where the CPU would look to load u-boot from ([TE Connectivity part 1-1571983-1](http://octopart.com/partsearch#!?q=1-1571983-1)). Unfortunately, in the tbs2910 this switch was not included (for a cost savings of ~$2/board). That makes it a little more difficult  for the user to select a boot source, but it's really not that bad. 
+
+Get a bootable disk image. You can make one yourself by following [this](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Generate-a-root-file-system-(image)) or download a premade one from [here](https://github.com/l3iggs/tbs2910-from-scratch/releases/tag/v0.3).
+
+Follow these instructions to boot...
 ### From the SD card slot
-  TODO: write instructions
+Create teh bootable SD card with
+```
+sudo dd if=matrixRoot
 ### From the internal 16GB eMMC nand chip
   TODO: write instructions
 ### From a usb stick
