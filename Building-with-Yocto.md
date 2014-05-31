@@ -32,13 +32,16 @@ For a CentOS build machine:
 ```bash
 sudo yum install gawk make wget tar bzip2 gzip python unzip perl patch diffutils diffstat git cpp gcc gcc-c++ glibc-devel texinfo chrpath SDL-devel xterm
 ```
-### Build
+### Set up the system
 ```bash
 mkdir yocto
 cd yocto
 repo init -u git://git.freescale.com/imx/fsl-arm-yocto-bsp.git -b imx-3.10.31-1.1.0_alpha
 repo sync
 MACHINE=imx6qsabresd source fsl-setup-release.sh -b build-dfb -e dfb
+```
+### Build
+```bash
 bitbake fsl-image-gui
 ```
 outputs appear in yocto/build-dfb/tmp/deploy/images/imx6qsabresd
