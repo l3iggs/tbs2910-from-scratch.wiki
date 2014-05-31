@@ -1,4 +1,6 @@
 Here we'll create a disk image file that can be put on various types of media (SD card, USB stick, eMMC chip...) and booted from. We'll create a root file system partitioned as f2fs (a very nice flash friendly file system) and a smaller boot partition formatted as ext4. You'll need f2fs-tools installed and your build machine's kernel should support the f2fs file system. You'll also need a Linux kernel image file, zImage, and its associated flattened device tree binary file, imx6q-sabresd.dtb. These files can be compiled as explained [here](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Get,-patch-and-build-the-kernel) or downloaded from [here](https://github.com/l3iggs/tbs2910-from-scratch/releases/latest).
+
+This process should be modified slightly for building a root file system for network booting. The entire first section should be skipped. ~/matrixBootTarget should be replaced with your TFTP server's root directory and ~/matrixRootTarget should be replaced with your NFS server's root directoy.
 ### Setup a target image for the root file system  
 **DANGER** Before you start this, make sure you don't have /dev/dm-0 or /dev/dm-1 or else you'll erase them here.
 ```bash
