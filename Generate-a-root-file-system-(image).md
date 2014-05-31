@@ -31,10 +31,8 @@ sudo debootstrap --components=main,contrib,non-free --arch=armhf --verbose --for
 ### Setup the second stage script
 This script will be executed on the first boot of the media and will complete the setup of the file system. 
 ```bash
-sudo mv ~/matrixRootTarget/sbin/init ~/matrixRootTarget/sbin/init.bak
 sudo wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh -O ~/matrixRootTarget/fsBootstrap.sh
 sudo chmod +x ~/matrixRootTarget/fsBootstrap.sh
-sudo ln -s ../fsBootstrap.sh ~/matrixRootTarget/sbin/init
 ```
 ### Clean up
 ```bash
