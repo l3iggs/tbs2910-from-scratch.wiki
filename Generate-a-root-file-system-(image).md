@@ -47,4 +47,4 @@ sudo umount ~/matrixBootTarget
 sudo umount ~/matrixRootTarget
 sudo kpartx -d ~/matrixRoot.img
 ```
-You now have a bootable disk image.
+You now have a bootable disk image, matrixRoot.img. The first time you boot from this will be very slow and will require some user input to complete the setup (like choosing a root password) so connect a keyboard or be ready at the debug terminal. The file system will not work unless this setup process has been completed. Once done, the device will reboot.
