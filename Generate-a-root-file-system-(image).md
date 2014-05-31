@@ -34,8 +34,8 @@ This script will be executed on the first boot of the media and will complete th
 sudo wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh -O ~/matrixRootTarget/etc/init.d/fsBootstrap.sh
 sudo chmod +x ~/matrixRootTarget/etc/init.d/fsBootstrap.sh
 sudo ln -s ../init.d/fsBootstrap.sh ~/matrixRootTarget/etc/rcS.d/S00fsBootstrap.sh
-sudo -c 'echo ~/matrixRootTarget/etc/inittab <<END
-
+su -c 'cat  > ~/matrixRootTarget/etc/inittab <<END
+si::sysinit:/etc/init.d/rcS
 END'
 ```
 ### Clean up
