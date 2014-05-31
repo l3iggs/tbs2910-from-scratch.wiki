@@ -3,9 +3,8 @@ Welcome to the tbs2910-from-scratch wiki!
 This wiki describes the steps required to get a TBS matrix (TBS2910) single board computer up and running from scratch with the latest u-boot, Linux kernel and Debian Sid. These steps should be done on a computer running Linux.  
 [Here is the product page for the target device](http://www.tbsdtv.com/launch/tbs-2910-matrix-arm-mini-pc.html)
 
-1. **Set up your cross compiler (optional)**  
-  I've built my cross-compiling toolkit using crosstool-ng. Replace `$YOUR_CROSS-COMPILER_PATH` and `$YOUR_CROSS-COMPILER_PREFIX` in the instructions with strings that match your cross-compiler setup.  
-  Note: This step can be skipped if you want to download the prebuilt binaries I've [released.](https://github.com/l3iggs/tbs2910-from-scratch/releases/latest)
+1. [**Set up your cross compiler (optional)**](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Cross-compiling-toolchain-setup)  
+  This step can be skipped if you want to download the prebuilt binaries I've [released.](https://github.com/l3iggs/tbs2910-from-scratch/releases/latest)
 1. **Setup your servers (optional)**  
   Make sure you have working and properly configured DHCP, TFTP and NFS servers. Your DHCP server needs to be setup properly to provide all the info needed to populate the environment variables shown at the bottom of the page [here](http://www.denx.de/wiki/view/DULG/UBootEnvVariables). Things will go very wrong, very fast if your DHCP server is not properly configured. I use dnsmasq for the DHCP and TFTP servers and nfs-kernel-server for the NFS server.  
 There is currently a bug in u-boot:  
