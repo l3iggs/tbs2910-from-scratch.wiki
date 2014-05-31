@@ -10,3 +10,4 @@ export CROSS_COMPILE=$YOUR_CROSS-COMPILER_PREFIX
 export PATH="$YOUR_CROSS-COMPILER_PATH:${PATH}"
 make
 ```
+We're interested in u-boot.imx
