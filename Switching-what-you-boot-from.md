@@ -1,4 +1,4 @@
-The design that the tbs2910 was borrowed from had a dipswitch which could be used to select where the CPU would look to load u-boot from. Unfortunately, in the tbs2910 this switch was not included (for a cost savings ~$2/board). That makes it a little more difficult  for the user to select a boot source, but it's really not that bad. Follow these instructions to boot from
+The design that the tbs2910 was borrowed from had a dipswitch which could be used to select where the CPU would look to load u-boot from ([TE Connectivity part 1-1571983-1](http://octopart.com/partsearch#!?q=1-1571983-1)). Unfortunately, in the tbs2910 this switch was not included (for a cost savings ~$2/board). That makes it a little more difficult  for the user to select a boot source, but it's really not that bad. Follow these instructions to boot from
 ### From the SD card slot
   TODO: write instructions
 ### From the internal 16GB eMMC nand chip
