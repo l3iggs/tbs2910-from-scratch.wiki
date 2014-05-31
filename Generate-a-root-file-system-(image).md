@@ -32,7 +32,7 @@ tar -xzf data.tar.gz --wildcards ./usr/lib/cdebootstrap/cdebootstrap*.tar.gz -O 
 ```
 Now use cdebootstrap to install Debian Sid into the image:
 ```bash
-./cdebootstrap --arch=armhf --verbose --foreign --allow-unauthenticated --include=parted,f2fs-tools,cpufrequtils,wpasupplicant,firmware-realtek --flavour=standard sid  ~/matrixRootTarget http://http.debian.net/debian
+sudo ./cdebootstrap --arch=armhf --verbose --foreign --allow-unauthenticated --include=parted,f2fs-tools,cpufrequtils,wpasupplicant,firmware-realtek --flavour=standard sid  ~/matrixRootTarget http://http.debian.net/debian
 ``` 
 
 ### Setup the second stage script
