@@ -23,16 +23,10 @@ Here I've created a 7900MB image for use in an 8GB SD card.
 
 ### Build root file system
 First copy zImage and imx6q-sabresd.dtb (and u-boot.imx if you have it) into ~/matrixBootTarget  
-Next download the cdebootstrap*.deb that matches the architecture of your build machine from [this page](https://packages.debian.org/sid/cdebootstrap-static) you can skip this step if you're already using a Debian based distro  and just install cdbootstrap.
-Now extract the binary executable from it:
+Next install debootstrap
+Now use debootstrap to install Debian Sid into the image:
 ```bash
-cd
-ar vx cdebootstrap-static*.deb data.tar.gz
-tar -xzf data.tar.gz --wildcards ./usr/lib/cdebootstrap/cdebootstrap*.tar.gz -O | tar -zxf -
-```
-Now use cdebootstrap to install Debian Sid into the image:
-```bash
-sudo ./cdebootstrap --arch=armhf --verbose --foreign --allow-unauthenticated --include=parted,f2fs-tools,cpufrequtils,wpasupplicant,firmware-realtek --flavour=standard sid  ~/matrixRootTarget http://http.debian.net/debian
+sudo debootstrap --components=main,contrib,non-free --arch=armhf --verbose --foreign --no-check-gpg --exclude=kmod --include=parted,f2fs-tools,cpufrequtils,wpasupplicant,firmware-realtek sid ~/matrixRootTarget http://http.debian.net/debian
 ``` 
 
 ### Setup the second stage script
