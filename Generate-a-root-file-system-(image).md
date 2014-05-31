@@ -17,6 +17,7 @@ mkdir ~/matrixRootTarget
 sudo mount -text4 /dev/dm-0 ~/matrixBootTarget
 sudo mount -tf2fs /dev/dm-1 ~/matrixRootTarget
 ```
+Here I've created a 7900MB image for use in an 8GB SD card.
 
 
 ### Generate files
