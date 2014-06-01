@@ -33,10 +33,7 @@ This script will be executed on the first boot of the media and will complete th
 ```bash
 sudo wget https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/fsBootstrap.sh -O ~/matrixRootTarget/etc/init.d/fsBootstrap.sh
 sudo chmod +x ~/matrixRootTarget/etc/init.d/fsBootstrap.sh
-su -c 'cat  > matrixRootTarget/etc/inittab <<END
-id:S:initdefault:
-~~:S:wait:/etc/init.d/fsBootstrap.sh
-END'
+echo bs::bootwait:/etc/init.d/fsBootstrap.sh | sudo tee ~/matrixRootTarget/etc/inittab
 ```
 ### Clean up
 ```bash
