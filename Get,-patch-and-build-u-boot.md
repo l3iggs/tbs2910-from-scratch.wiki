@@ -9,4 +9,4 @@ make tbs2910_config
 ${SETUP_CROSS_TOOLCHAIN}
 make
 ```
-We're interested in `u-boot.imx`
+We're interested in the `u-boot.imx` output file.
