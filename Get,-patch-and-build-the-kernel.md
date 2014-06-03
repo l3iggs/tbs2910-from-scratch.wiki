@@ -11,6 +11,6 @@ make distclean
 make imx_v6_v7_defconfig
 scripts/kconfig/merge_config.sh -r .config matrix.cfg
 make zImage
-make dtbs
+make dtbs imx6q-sabresd.dtb
 ```
 We're interested in `arch/arm/boot/zImage` and `arch/arm/boot/dtbs/imx6q-sabresd.dtb`
