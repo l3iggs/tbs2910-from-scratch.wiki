@@ -1,7 +1,7 @@
 These steps will produce a toolchain on your build machine that can compile executables that will run on your tbs2910
 
 1. [Install repo](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-Yocto#install-repo)  
-1. [Install prerequisites](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-  Yocto#install-prerequisites)  
+1. [Install prerequisites](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-Yocto#install-prerequisites)  
 1. [Prepare the Yocto system](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-Yocto#set-up-the-system)  
 1. Build and install the toolchain  
 
