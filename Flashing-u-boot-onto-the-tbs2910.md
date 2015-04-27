@@ -29,7 +29,7 @@ You will now send your compiled u-boot.imx to the board's RAM and execute it fro
   ```bash
 sudo imx_usb --configdir=/usr/etc/imx-loader.d/ u-boot.imx
 ```
-Immediately after issuing this command start mashing your keyboard to spam characters into the the debug console (via UART). You need to catch the "Hit any key to stop autoboot" to get to a u-boot command prompt before the board boots up. FYI -- a successful imx_usb bootstrap command produces [this output](http://pastebin.com/Azv91jA5).  
+Immediately after issuing this command start mashing your keyboard to spam characters into the the debug console (via UART). You need to catch the "Hit any key to stop autoboot" to get to a u-boot command prompt before the board boots up. FYI -- a successful imx_usb bootstrap command produces [this output](http://pastebin.com/CxAuLMAN).  
 Now at the u-boot command prompt, `=>`, in the tbs2910 debug terminal issue
 ```
 run update_uboot
