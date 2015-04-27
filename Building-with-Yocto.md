@@ -50,6 +50,7 @@ repo sync
 MACHINE=imx6qsabresd source fsl-setup-release.sh -b build-dfb -e dfb
 ```
 ### Build
+This builds the toolchain then uses it to build Freescale's system image:
 ```bash
 bitbake fsl-image-gui
 ```
