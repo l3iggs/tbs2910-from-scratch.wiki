@@ -3,7 +3,7 @@ These steps will produce a toolchain on your build machine that can compile exec
 1. [Install repo](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-Yocto#install-repo)  
 1. [Install prerequisites](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-Yocto#install-prerequisites)  
 1. [Prepare the Yocto system](https://github.com/l3iggs/tbs2910-from-scratch/wiki/Building-with-Yocto#set-up-the-system)  
-1. Build and install the toolchain  
+1. Build and install the toolchain (follow these instructions up until the build step, but don't run that)  
 
   ```bash
 bitbake meta-toolchain
