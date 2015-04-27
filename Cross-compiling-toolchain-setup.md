@@ -8,12 +8,13 @@ These steps will produce a toolchain on your build machine that can compile exec
   ```bash
 bitbake meta-toolchain
 ```
-  After some time, a toolchain installer scrip will appear in `yocto/build-dfb/tmp/deploy/sdk`. Mine was named `poky-eglibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.6.sh`. Yours should be something similar. Run it:
+  After some time, a toolchain installer scrip will appear in `yocto/build-dfb/tmp/deploy/sdk`. Mine was named `poky-eglibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.7.sh`. Yours should be something similar. Run it:
   ```bash
-sh yocto/build-dfb/tmp/deploy/sdk/poky-eglibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.6.sh
+sh yocto/build-dfb/tmp/deploy/sdk/poky-eglibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.7.sh
 ```
-  The toolchain will be installed in some place like `/opt/poky/1.6/` Whenever you need to cross-compile, run the following command (or similar) to setup the cross building environment:
+  The toolchain will then be installed in some place like `/opt/poky/1.7/`  
+Whenever you need to cross-compile, run the following command (or similar) to setup the cross building environment:
   ```bash
-source /opt/poky/1.6/environment-setup-cortexa9hf-vfp-neon-poky-linux-gnueabi
+source /opt/poky/1.7/environment-setup-cortexa9hf-vfp-neon-poky-linux-gnueabi
 ```
   This command should be substituted for `${SETUP_CROSS_TOOLCHAIN}` in this wiki.
