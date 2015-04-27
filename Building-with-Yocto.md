@@ -16,6 +16,10 @@ chmod a+x ~/bin/repo
 ```
 
 ### Install prerequisites
+For an Arch build machine:
+```bash
+sudo pacman -S diffstat chrpath cpio sdl wget git texinfo sdl
+```  
 For a Debian build machine:
 ```bash
 sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath libsdl1.2-dev xterm
