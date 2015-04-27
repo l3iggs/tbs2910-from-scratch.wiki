@@ -1,6 +1,7 @@
 U-Boot upstream has added support to tbs2910 which is really great!  
-See commit: http://git.denx.de/?p=u-boot.git;a=commit;h=05d492a3235df397da6200294ea2a802749372a8
- 
+See commit: http://git.denx.de/?p=u-boot.git;a=commit;h=05d492a3235df397da6200294ea2a802749372a8  
+
+So then to build it:
 ```bash
 git clone git://git.denx.de/u-boot-imx.git
 cd u-boot-imx
