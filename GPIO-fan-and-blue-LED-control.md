@@ -16,7 +16,7 @@ echo "out" > /sys/class/gpio/gpio${PIN}/direction
 echo 1 > /sys/class/gpio/gpio${PIN}/value
 
 #light off
-echo 0 >  /sys/class/leds/red/brightness
+echo 0 >  /sys/class/leds/blue_status_led/brightness
 
 #depending on how your kernel was compiled, the above might not work. Try this:
 #PIN=2
