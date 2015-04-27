@@ -18,7 +18,12 @@ chmod a+x ~/bin/repo
 ### Install prerequisites
 For an Arch build machine:
 ```bash
-sudo pacman -S diffstat chrpath cpio sdl wget git texinfo sdl
+sudo pacman -S diffstat chrpath cpio sdl wget git texinfo sdl python2-virtualenv
+```
+Arch is a little bit tricky because it uses python3 by default. After the `repo sync` command in the "Set up the system" section below, enter into a python2 virutal environment by running:
+```bash
+virtualenv2 venv
+source venv/bin/activate
 ```  
 For a Debian build machine:
 ```bash
