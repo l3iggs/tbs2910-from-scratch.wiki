@@ -3,7 +3,7 @@ git clone git://git.kernel.org/pub/scm/linux/kernel/git/shawnguo/linux.git
 cd linux
 git checkout master
 git checkout v4.0 # the kernel was at version 4.0 at the time of this writing, update for your desired version
-wget -O matrix.cfg http://git.denx.de/?p=u-boot.git;a=blob_plain;f=configs/tbs2910_defconfig;h=602d691d778e2f69e618246517c46cf327c72107;hb=HEAD
+wget -O matrix.cfg http://git.denx.de/?p=u-boot.git;a=blob_plain;f=configs/tbs2910_defconfig;hb=HEAD
 # wget -N https://raw.githubusercontent.com/l3iggs/tbs2910-from-scratch/master/matrix.cfg
 git reset --hard
 ${SETUP_CROSS_TOOLCHAIN}
