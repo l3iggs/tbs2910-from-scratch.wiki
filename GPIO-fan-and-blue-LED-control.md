@@ -10,10 +10,10 @@ GPIO Pin | Direction | Function
 I want the pointless blue LED off and the fan to be running. So I put the following code into `/etc/rc.local`
 ```bash
 #fan on
-echo 255 > /sys/class/hwmon/hwmon0/pwm1
+echo 255 | sudo tee /sys/class/hwmon/hwmon0/pwm1
 
 #light off
-echo 0 >  /sys/class/leds/blue_status_led/brightness
+echo 0 | sudo tee /sys/class/leds/blue_status_led/brightness
 
 #depending on how your kernel was compiled, the above might not work. Try this:
 #PIN=2
