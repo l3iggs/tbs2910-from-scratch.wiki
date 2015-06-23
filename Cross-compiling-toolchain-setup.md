@@ -9,7 +9,8 @@ NOTE: On 23 June 2015, I needed to add the following line to my `yocto/build-dfb
   ```bash
 bitbake meta-toolchain
 ```
-  After some time, a toolchain installer scrip will appear in `yocto/build-dfb/tmp/deploy/sdk`. Mine was named `poky-glibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.7.sh`. Yours should be something similar. Run it:
+  After some time, a toolchain installer scrip will appear in `yocto/build-dfb/tmp/deploy/sdk`. Mine was named `poky-glibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.7.sh`. Yours should be something similar. (If you are unable to build the toolchain for whatever reason, you might try to download a pre-built version [like this one for example](http://downloads.yoctoproject.org/releases/yocto/yocto-1.6.1/toolchain/x86_64/poky-eglibc-x86_64-core-image-sato-armv7a-vfp-neon-toolchain-1.6.1.sh))  
+Run it:
   ```bash
 sh yocto/build-dfb/tmp/deploy/sdk/poky-glibc-x86_64-meta-toolchain-cortexa9hf-vfp-neon-toolchain-1.7.sh
 ```
